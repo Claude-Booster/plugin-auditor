@@ -1,5 +1,6 @@
 ---
 name: plugin-auditor
+license: MIT
 description: Audit a Claude Code plugin bundle for dangerous or injected components before enabling it — hooks, bin/ executables, background monitors, workflow scripts, LSP servers, bundled scripts, and prompt-injection / over-broad allowed-tools in its skills, commands, and agents, plus manifest provenance. Use when the user installs or evaluates a plugin or marketplace, or asks "is this plugin safe", "audit this plugin", or "what will this plugin run". Static and read-only; recommends the separate mcp-auditor for bundled MCP servers.
 allowed-tools: Bash(python "$USERPROFILE/.claude/skills/plugin-auditor/scripts/plugin_auditor.py" audit:*), Read, Grep, Glob
 disallowed-tools: WebFetch, WebSearch

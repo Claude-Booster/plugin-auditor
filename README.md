@@ -96,3 +96,7 @@ To *use* the skill you need nothing below. For changes, run the tests from the s
 ```bash
 cd scripts && python -m unittest -v
 ```
+
+## License
+
+Released under the MIT License. See the [LICENSE](LICENSE) file.
