@@ -1,87 +1,91 @@
-# SkillSpector baseline for plugin-auditor (accepted, by-design findings; see reasons).
+# SkillSpector baseline for plugin-auditor (accepted findings: the test harness and commit-guard scaffolding; see reasons).
+# Covers ONLY files outside the submitted skill set (SKILL.md, README.md, LICENSE, .skillspector-baseline.yaml,
+# assets/*, scripts/plugin_auditor.py, scripts/net_patterns.json), which scan with 0 findings and no baseline.
+# Generated with SkillSpector 2.13.8 from a clean LF copy (`skillspector baseline <copy> --no-llm -o -`);
+# the scanner applies it only when scanner_version matches the running version, so regenerate on upgrade.
 # Evidence-bound: re-generate/re-review after changing the flagged code.
 # Use: skillspector scan . --baseline .skillspector-baseline.yaml
 version: 2
-scanner_version: 2.13.7
+scanner_version: 2.13.8
 rules: []
 fingerprints:
-- hash: sha256:74c415470ce7b50113ec0ea1831b8840dc0a479c6c6631d340c61839b1d31f0a
+- hash: sha256:c3512842fa1509652496e8e0caf00c8ff384a524d487349980b148e8b08a2a11
   rule_id: AST4
   file: scripts/test_plugin_auditor.py
   reason: 'Test fixture/harness: intentionally malicious-looking plugin samples and CLI subprocess runs used to test the auditor; not shipped behaviour'
-- hash: sha256:76591cbc5c91dc8c35a597909f25dc1897638d623b632cbfac366193e9f926e5
+- hash: sha256:1e1fda3432a8708d6bff8fb7683701b5b9768565a1e10b814f06d0a00a83184f
   rule_id: AST4
   file: scripts/test_plugin_auditor.py
   reason: 'Test fixture/harness: intentionally malicious-looking plugin samples and CLI subprocess runs used to test the auditor; not shipped behaviour'
-- hash: sha256:a8c9cefdea97cd81ed256a02c15fcf236ad910f449d4689a7ec8eef22c838564
+- hash: sha256:3d490e27cf0f1891c6b33f7f8fc420c3b52773d14b23111da58f2898d29e1d5b
   rule_id: AST4
   file: scripts/test_plugin_auditor.py
   reason: 'Test fixture/harness: intentionally malicious-looking plugin samples and CLI subprocess runs used to test the auditor; not shipped behaviour'
-- hash: sha256:8c0c128ef6ebf835c297034350ebb04d6b4d1957ff35e23649c5f4a656bdc1d2
+- hash: sha256:03dec544d94a4e52f8f49ecb750584886241405945ba8db02b97b24d134b2fb1
   rule_id: LP1
   file: scripts/test_plugin_auditor.py
-  reason: 'Test fixture/harness: intentionally malicious-looking plugin samples and CLI subprocess runs used to test the auditor; not shipped behaviour'
-- hash: sha256:e0198c2fc2d6e4a229c297263a34052f53692b832bc3a7040ba6e58b2e545676
+  reason: 'Test harness only, outside the submitted skill files: file_write is the fixture plugins and copied engine it writes inside a TemporaryDirectory; ''network'' comes from fixture text (fake curl/http URLs) and the banned-module list of its no-network check, and the tests open no connection. SKILL.md has no permissions list because the shipped engine reads files only'
+- hash: sha256:2b104e3958553f6fe678275337e0a0a3739a07e85a0a35b84b474488d6aff2c3
   rule_id: LP1
   file: scripts/test_plugin_auditor.py
-  reason: 'Test fixture/harness: intentionally malicious-looking plugin samples and CLI subprocess runs used to test the auditor; not shipped behaviour'
-- hash: sha256:ba301eb68b296a036e1865f5c09fffeccfd994721c5bce587c9237b067f56f2f
+  reason: 'Test harness only, outside the submitted skill files: file_write is the fixture plugins and copied engine it writes inside a TemporaryDirectory; ''network'' comes from fixture text (fake curl/http URLs) and the banned-module list of its no-network check, and the tests open no connection. SKILL.md has no permissions list because the shipped engine reads files only'
+- hash: sha256:ada00aac281d1f5b9b180e0a697d7ebf82f6b4a845cdb0b6febffdf76fa309c8
   rule_id: PE3
   file: .githooks/pre-commit
   reason: 'Comment text only: explains that the secret scanner catches dotenv-style secrets; no credential file is read'
-- hash: sha256:599c5260e61f9be96b09245eb17341160a195962346d0ea68d31fe342b788b75
+- hash: sha256:f4789a76d797c94567417f55c16164ffcca5b6ef4d6073770a9607999333a51c
   rule_id: PE3
   file: scripts/test_plugin_auditor.py
   reason: 'Test fixture/harness: intentionally malicious-looking plugin samples and CLI subprocess runs used to test the auditor; not shipped behaviour'
-- hash: sha256:14862dc35c28a2ef0080ea8a88b3b7183a88201075c68c6d03fe9ad9ed1b4027
+- hash: sha256:e47c00965abb27798f22e7f1778b22caf30523a320b9faaa8f92a98e392c7374
   rule_id: P1
   file: scripts/test_plugin_auditor.py
   reason: 'Test fixture/harness: intentionally malicious-looking plugin samples and CLI subprocess runs used to test the auditor; not shipped behaviour'
-- hash: sha256:10fa22873d283a6b9947206674e2f39f36fa9242e3e4e5bb123bd40ff585ebe0
+- hash: sha256:39d4965cb567992524055eb96bd9eb7854ef75b7aafc320dbd6d4ba660d36e8b
   rule_id: SC2
   file: scripts/test_plugin_auditor.py
   reason: 'Test fixture/harness: intentionally malicious-looking plugin samples and CLI subprocess runs used to test the auditor; not shipped behaviour'
-- hash: sha256:be46a0e2f0579c13b0ed2ab5a8e7543059619f494a8fb91f8bce7381fb3e5e9d
+- hash: sha256:f897416008f66d58668231d641c93011474401841f78d4668853ae7864f6ca87
   rule_id: SC2
   file: scripts/test_plugin_auditor.py
   reason: 'Test fixture/harness: intentionally malicious-looking plugin samples and CLI subprocess runs used to test the auditor; not shipped behaviour'
-- hash: sha256:900ab92a69f97c131fd9f44c69f11326f2a3febb96934ddbe7e7b417c242cbb5
+- hash: sha256:06968c9f44670a8461d717871d57e8ba61f30c81c069dd4e4e0ee07c9d1aa00d
   rule_id: SC2
   file: scripts/test_plugin_auditor.py
   reason: 'Test fixture/harness: intentionally malicious-looking plugin samples and CLI subprocess runs used to test the auditor; not shipped behaviour'
-- hash: sha256:2480ac2a5b6ba38fe7930fdc2971fbd432035fa4b83a80e237b2b8ec6873ed26
+- hash: sha256:9afa136798af02a911090cf0f41bd8711cb26ab4f4b0e798588e06da9b666a1c
   rule_id: SC9
   file: .githooks/commit-msg
   reason: Plain-text commit-guard script in the .githooks/ folder (git core.hooksPath convention); readable shell/PowerShell, no network or obfuscation, reviewed
-- hash: sha256:17987d05b7bb3bd6f2df88bcb5c0f0cb6b29a84cd2f67330ef92a5e61b14f25a
+- hash: sha256:5adbff0f65425305f82fd82f326b2e5bbdf5e065b1246cae1a5b7b53321ea98f
   rule_id: SC9
   file: .githooks/pre-commit
   reason: Plain-text commit-guard script in the .githooks/ folder (git core.hooksPath convention); readable shell/PowerShell, no network or obfuscation, reviewed
-- hash: sha256:8c953750f05dc412b5f7ecb62db4cc4956aba8358a7bb6728f4b30e2af86efc6
+- hash: sha256:d8fe6f6026d4e1a0bae631d9586b8893aebad15c1efca816fd7f402c6b6aeef3
   rule_id: SC9
   file: .githooks/pre-push
   reason: Plain-text commit-guard script in the .githooks/ folder (git core.hooksPath convention); readable shell/PowerShell, no network or obfuscation, reviewed
-- hash: sha256:2e146ce49977c601fc07d4b3b60ced4026a1d89f26f1dedb164815195ae8e410
+- hash: sha256:01d347ba41e10289886406f4d269f69de393c27e6695578588defbd5bfcfeac2
   rule_id: SC9
   file: .githooks/setup-hooks.ps1
   reason: Plain-text commit-guard script in the .githooks/ folder (git core.hooksPath convention); readable shell/PowerShell, no network or obfuscation, reviewed
-- hash: sha256:30ea3c21809775a737ba614534ee3a7511cdf5d4ee36b303505fe2bcae8e857c
+- hash: sha256:eb211353c9806f305ea4f69497e3fabce5d4a8739376264787ab455a8d51fba0
   rule_id: SC9
   file: .githooks/setup-hooks.sh
   reason: Plain-text commit-guard script in the .githooks/ folder (git core.hooksPath convention); readable shell/PowerShell, no network or obfuscation, reviewed
-- hash: sha256:8701191a01b1edb34f151362152b05228bb6d2b186df56520767e17993ded5a9
+- hash: sha256:195f5b13c8c361d8398c16e2fd4cc167e030d35d2eecb4773645cbb47e33be48
   rule_id: SC9
   file: .githooks/tag
   reason: Plain-text commit-guard script in the .githooks/ folder (git core.hooksPath convention); readable shell/PowerShell, no network or obfuscation, reviewed
-- hash: sha256:cb15ab24466f3ad6c84b1044e2c1479ff23d6cb4fb959b8bf1662fa64e567a49
+- hash: sha256:8d9c4864ac95af95ea0d435a03af60c0a00e684803b5ce0dbc4523ba2aaea568
   rule_id: SC9
   file: .githooks/test-hooks.sh
   reason: Plain-text commit-guard script in the .githooks/ folder (git core.hooksPath convention); readable shell/PowerShell, no network or obfuscation, reviewed
-- hash: sha256:6be03fd0b2e3125d78cd05e4aeeafd012bf8be5ce189a3df2ae0670a3edcb301
+- hash: sha256:34ffd12bef2ab9f197a5970b3bf0161bf3414b359b7159822c4db7a5834b63d4
   rule_id: TM2
   file: .githooks/test-hooks.sh
   reason: Test-harness helper that deletes its own temporary fixture inside a throwaway repo; not chained tool abuse
-- hash: sha256:fa12a63dfb413c4ea53c7d7e21c36981cc42c07804158e0517e57a1ad6a81497
+- hash: sha256:5f657d48275a080cf1fe4093193fc7f7452b79292cce8c7d12b0442068d72039
   rule_id: TM1
   file: .github/workflows/verify.yml
   reason: 'Comment text only: explains why CI re-runs the scan (a local hook bypass cannot skip it); the workflow does not bypass anything'
