@@ -4,6 +4,8 @@
 # Generated with SkillSpector 2.13.9 from a clean LF copy (`skillspector baseline <copy> --no-llm -o -`);
 # the scanner applies it only when scanner_version matches the running version, so regenerate on upgrade.
 # Evidence-bound: re-generate/re-review after changing the flagged code.
+# Not covered by any baseline (scanner caveat, not a finding): SKILL.md lines 5 and 16 hit reference_missing (install-rooted
+# paths that cannot resolve inside the folder), so a whole-repo scan is reported as complete_with_caveats.
 # Use: skillspector scan . --baseline .skillspector-baseline.yaml
 version: 2
 scanner_version: 2.13.9
